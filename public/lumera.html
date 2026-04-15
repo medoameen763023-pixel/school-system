@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumera - Craft your presence</title>
+    <!-- Stage 1: Typography Setup -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Stage 1: Base Styles and Colors */
+        :root {
+            --white: #ffffff;
+            --dark: #121212;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e5eaf2; /* Light subtle outer background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--white);
+            overflow-x: hidden;
+            padding: 2vh 0;
+        }
+
+        /* Stage 1: Main App Container & Background Image Overlay */
+        .container {
+            width: 96vw;
+            height: 94vh;
+            max-width: 1600px;
+            /* Added realistic background + colored cinematic light masks */
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(255, 100, 20, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 10% 80%, rgba(20, 160, 200, 0.35) 0%, transparent 45%),
+                url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=2788&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 25%;
+            border-radius: 36px;
+            position: relative;
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.2);
+            padding: 2.5rem 3.5rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Stage 2: Header Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 1.5rem;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.05); /* Glassmorphism Base */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .btn-header {
+            background: var(--white);
+            color: var(--dark);
+            padding: 0.5rem 0.6rem 0.5rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-header:hover {
+            transform: scale(1.04);
+        }
+
+        .btn-header .icon-wrap {
+            background: var(--dark);
+            color: var(--white);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Stage 3: Hero Content Area */
+        .hero-content {
+            margin-top: 12vh;
+            max-width: 650px;
+            z-index: 10;
+        }
+
+        .title {
+            font-family: var(--font-serif);
+            font-size: 6.5rem;
+            line-height: 1.05;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .title .italic {
+            font-style: italic;
+        }
+
+        .title .gradient-text {
+            /* Exact gradient rendering for "presence" */
+            background: linear-gradient(100deg, #9bbed8, #f0e6d2, #d69865);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            opacity: 0.85;
+            font-weight: 300;
+            max-width: 85%;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--dark);
+            padding: 1.1rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Stage 4: Floating Right Features */
+        .features-right {
+            position: absolute;
+            right: 4rem;
+            top: 28%;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            width: 260px;
+            z-index: 10;
+        }
+
+        .feature-item h4 {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Stage 4: Bottom Cards Grid */
+        .cards-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 0 3.5rem 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            align-items: end; /* Align to bottom */
+            z-index: 10;
+        }
+
+        .card {
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            height: 160px;
+        }
+
+        .card-white {
+            background: var(--white);
+            color: var(--dark);
+            border-radius: 24px;
+            height: 180px; /* Middle card taller */
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.45rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .glass-panel p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        .card-white p {
+            font-size: 0.9rem;
+            color: rgba(0,0,0,0.6);
+            line-height: 1.5;
+        }
+
+        /* Tiny Dot Icons */
+        .icon-stars {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 0.75rem;
+            color: rgba(255,255,255,0.8);
+        }
+        .icon-stars span {
+            width: 4px;
+            height: 4px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+        .card-white .icon-stars {
+            color: rgba(0,0,0,0.8);
+        }
+        .feature-item .icon-stars {
+            justify-content: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stage 5: Responsive Rules */
+        @media (max-width: 1200px) {
+            .title { font-size: 5rem; }
+            .features-right { display: none; }
+        }
+        @media (max-width: 900px) {
+            .container { height: auto; min-height: 94vh; padding: 1.5rem; overflow-y: auto; overflow-x: hidden; }
+            .cards-container { position: relative; padding: 0; grid-template-columns: 1fr; margin-top: 3rem; }
+            .card { height: auto; }
+            .hero-content { margin-top: 5vh; }
+            .title { font-size: 3.5rem; }
+            header { flex-direction: column; gap: 1rem; padding: 1.5rem; border-radius: 20px; }
+            .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+            .title-group { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Stage 2: Header -->
+        <header>
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="5" stroke="white" stroke-width="2"/>
+                    <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Lumera
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#">How It Works</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Approach</a></li>
+                <li><a href="#">Pricing</a></li>
+            </ul>
+
+            <a href="#" class="btn-header">
+                Let's Connect
+                <div class="icon-wrap">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 19L19 5M19 5V15.5M19 5H8.5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </a>
+        </header>
+
+        <!-- Stage 3: Hero Section -->
+        <div class="hero-content">
+            <h1 class="title">
+                <span class="italic">Craft your</span><br>
+                <div class="title-group">
+                    <span class="gradient-text italic">presence</span>
+                    <!-- Decorative DOT SVG matching the image -->
+                    <svg width="45" height="45" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="4" r="2.5" fill="white" fill-opacity="0.9"/>
+                        <circle cx="31.3" cy="8.7" r="2.5" fill="white" fill-opacity="0.8"/>
+                        <circle cx="36" cy="20" r="2.5" fill="white" fill-opacity="0.6"/>
+                        <circle cx="31.3" cy="31.3" r="2.5" fill="white" fill-opacity="0.4"/>
+                        <circle cx="20" cy="36" r="2.5" fill="white" fill-opacity="0.2"/>
+                        <circle cx="8.7" cy="31.3" r="2.5" fill="white" fill-opacity="0.4"/>
+                        <circle cx="4" cy="20" r="2.5" fill="white" fill-opacity="0.6"/>
+                        <circle cx="8.7" cy="8.7" r="2.5" fill="white" fill-opacity="0.8"/>
+                    </svg>
+                </div>
+            </h1>
+            <p class="subtitle">
+                An AI copilot that builds and scales your personal brand — from identity and strategic positioning to content and digital presence.
+            </p>
+            <a href="#" class="btn-primary">Build My Brand</a>
+        </div>
+
+        <!-- Stage 4: Floating Right Features -->
+        <div class="features-right">
+            <div class="feature-item">
+                <div class="icon-stars"><span></span><span></span><span></span></div>
+                <h4>AI Identity Engine</h4>
+                <p>Personalized brand system in minutes</p>
+            </div>
+            <div class="feature-item">
+                <div class="icon-stars"><span></span><span></span><span></span><span></span></div>
+                <h4>Content Strategy</h4>
+                <p>Tone of voice & messaging crafted for you</p>
+            </div>
+        </div>
+
+        <!-- Stage 4: Bottom Cards Grid -->
+        <div class="cards-container">
+            <!-- Left Card -->
+            <div class="card glass-panel">
+                <div class="icon-stars"><span></span><span></span><span></span></div>
+                <h4>Brand Identity</h4>
+                <p>Visual system, logo direction, color strategy & clear positioning.</p>
+            </div>
+            
+            <!-- Middle White Card -->
+            <div class="card card-white">
+                <div class="icon-stars"><span></span><span></span><span></span><span></span><span></span></div>
+                <h4>Content Generator</h4>
+                <p>High-impact posts, strong hooks, scripts & launch content.</p>
+            </div>
+            
+            <!-- Right Card -->
+            <div class="card glass-panel">
+                <div class="icon-stars"><span></span><span></span><span></span></div>
+                <h4>Digital Presence</h4>
+                <p>Landing Page Structure, LinkedIn Optimization, Media Kit.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

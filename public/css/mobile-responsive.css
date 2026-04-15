@@ -1,0 +1,1399 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Mobile Responsive Overrides – All Internal Pages
+   Fixes inline-style flex/grid layouts, filter forms, tables, modals,
+   buttons, radio groups, exam pills, stat cards, banners, etc.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* === Attendance Radio Group (desktop) === */
+.attendance-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.attendance-radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.attendance-radio-label:hover {
+    background: rgba(99, 102, 241, 0.06);
+}
+
+.attendance-radio-label input[type="radio"] {
+    margin: 0;
+}
+
+/* === Filter Form (used in teacher views) === */
+.filter-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.filter-form-mobile {
+    flex-wrap: wrap;
+}
+
+/* ─── Global Mobile: Page fits screen, tables scroll inside cards ─── */
+@media (max-width: 768px) {
+
+    /* Universal box-sizing */
+    *, *::before, *::after {
+        box-sizing: border-box !important;
+    }
+
+    /* Root: page never scrolls horizontally */
+    html, body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+    }
+
+    /* Layout containers: clamp to viewport */
+    .main-content {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+    }
+
+    .content-body {
+        overflow-x: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px !important;
+    }
+
+    .admin-page,
+    .dashboard-ultra {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+        min-width: 0 !important;
+    }
+
+    /* Cards: contain content but allow table scroll inside */
+    .card {
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
+
+    .card-body {
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 12px !important;
+    }
+
+    /* Non-table content inside cards stays contained */
+    .card-body > form,
+    .card-body > div:not(.table-responsive) {
+        max-width: 100% !important;
+    }
+
+    /* ═══ TABLES: scroll inside card, size is readable ═══ */
+
+    /* Wrapper: scrollable inside the card */
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        border-radius: 8px !important;
+        margin: 0 -2px !important;
+        /* Subtle shadow hint that table scrolls */
+        background:
+            linear-gradient(to right, white 30%, rgba(255,255,255,0)),
+            linear-gradient(to left, white 30%, rgba(255,255,255,0));
+        background-size: 14px 100%, 14px 100%;
+        background-repeat: no-repeat;
+        background-position: left center, right center;
+        background-attachment: local, local;
+    }
+
+    /* Tables: readable but compact */
+    table,
+    .table,
+    .table-bordered,
+    .table-archive {
+        font-size: 0.75rem !important;
+        min-width: 500px !important;
+    }
+
+    /* Table cells: compact but readable */
+    table th,
+    table td,
+    .table th,
+    .table td {
+        padding: 6px 5px !important;
+        font-size: 0.75rem !important;
+        white-space: nowrap !important;
+        vertical-align: middle !important;
+    }
+
+    /* Header cells: slightly smaller */
+    table thead th,
+    .table thead th {
+        font-size: 0.7rem !important;
+        font-weight: 700 !important;
+        padding: 6px 4px !important;
+    }
+
+    /* Badges inside tables */
+    table .badge,
+    .table .badge {
+        font-size: 0.65rem !important;
+        padding: 2px 6px !important;
+    }
+
+    /* Buttons inside tables: icon-only */
+    .crud-actions .btn-sm span,
+    table .btn span {
+        display: none !important;
+    }
+
+    table .btn,
+    table .btn-sm,
+    .table .btn,
+    .table .btn-sm {
+        font-size: 0.65rem !important;
+        padding: 3px 6px !important;
+    }
+
+    /* Select/input inside table cells */
+    td select,
+    td .form-control,
+    td input,
+    .grade-input {
+        font-size: 0.7rem !important;
+        padding: 3px 4px !important;
+        min-width: 55px !important;
+        height: auto !important;
+    }
+
+    /* ═══ HEADER: compact, no overlap ═══ */
+    .header-user-name {
+        display: none !important;
+    }
+
+    .top-header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 10px !important;
+        max-width: 100vw !important;
+        height: 50px !important;
+        gap: 0 !important;
+    }
+
+    .header-right {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .header-left {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+        gap: 6px !important;
+    }
+
+    .header-left h2 {
+        font-size: 0.82rem !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        max-width: 100px !important;
+    }
+
+
+
+    /* Sidebar toggle: smaller */
+    .sidebar-toggle {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* Notification bell: smaller */
+    .notification-bell {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.85rem !important;
+        border-radius: 8px !important;
+    }
+
+    .notification-bell i {
+        font-size: 0.85rem !important;
+    }
+
+    /* Dark mode toggle: smaller */
+    .dark-mode-toggle {
+        width: 30px !important;
+        height: 30px !important;
+        padding: 0 !important;
+        border-radius: 8px !important;
+    }
+
+    .dark-mode-toggle i {
+        font-size: 0.85rem !important;
+    }
+
+    /* Language switcher: compact */
+    .lang-switcher {
+        gap: 1px !important;
+    }
+
+    .lang-link {
+        font-size: 0.7rem !important;
+        padding: 3px 5px !important;
+    }
+
+    /* User avatar: smaller */
+    .header-user-avatar {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.7rem !important;
+        border-radius: 8px !important;
+    }
+
+    .header-user-link {
+        padding: 4px 6px !important;
+    }
+
+    /* Notification dropdown: full-width on mobile */
+    .notification-dropdown {
+        position: fixed !important;
+        top: 50px !important;
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        max-width: calc(100vw - 16px) !important;
+    }
+}
+
+/* ─── Tablet: ≤ 1024px ─── */
+@media (max-width: 1024px) {
+
+    /* Grid 2-col / 3-col inline → 2 columns */
+    div[style*="grid-template-columns: 1fr 1fr 1fr"],
+    div[style*="grid-template-columns:1fr 1fr 1fr"],
+    div[style*="grid-template-columns: repeat(3"],
+    div[style*="grid-template-columns:repeat(3"],
+    form[style*="grid-template-columns: 2fr 1fr auto"],
+    form[style*="grid-template-columns:2fr 1fr auto"] {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* Feature-row complex grids */
+    .feature-row[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ─── Mobile: ≤ 768px ─── */
+@media (max-width: 768px) {
+
+    /* === GLOBAL: All inline flex containers → wrap + column on small === */
+    /* Fix forms and divs with inline display:flex + gap that lack flex-wrap */
+    form[style*="display: flex"],
+    form[style*="display:flex"],
+    div[style*="display: flex"][style*="gap"],
+    div[style*="display:flex"][style*="gap"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* Filter forms: stack vertically */
+    form[style*="display: flex"][style*="align-items"],
+    form[style*="display:flex"][style*="align-items"],
+    form[style*="display: flex"][style*="flex-end"],
+    form[style*="display:flex"][style*="flex-end"] {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    /* Form groups inside filter forms: full width */
+    form[style*="display: flex"] .form-group,
+    form[style*="display:flex"] .form-group,
+    form[style*="display: flex"] > div,
+    form[style*="display:flex"] > div {
+        min-width: 0 !important;
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+
+    /* Select and input inside filters: full width */
+    form[style*="display: flex"] .form-control,
+    form[style*="display:flex"] .form-control,
+    form[style*="display: flex"] select,
+    form[style*="display:flex"] select {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Form grid inside filter: expand input in filter */
+    .crud-filter .form-control {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    .crud-filter {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    /* === GLOBAL: All inline grid containers → 1 column === */
+    div[style*="display: grid"][style*="grid-template-columns: 1fr 1fr"],
+    div[style*="display:grid"][style*="grid-template-columns:1fr 1fr"],
+    div[style*="display: grid"][style*="grid-template-columns: repeat("],
+    div[style*="display:grid"][style*="grid-template-columns:repeat("],
+    div[style*="display: grid"][style*="grid-template-columns: 2fr"],
+    div[style*="display:grid"][style*="grid-template-columns:2fr"],
+    form[style*="display: grid"],
+    form[style*="display:grid"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Feature row (front_settings) */
+    .feature-row[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* === CARD HEADERS with flex between === */
+    .card-header[style*="display:flex"],
+    .card-header[style*="display: flex"],
+    .crud-card .card-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 10px !important;
+    }
+
+    /* Page header (admin-crud) */
+    .page-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    /* === EXAM PILLS === */
+    .exam-pills {
+        gap: 4px !important;
+    }
+
+    .exam-pill {
+        padding: 5px 10px !important;
+        font-size: 0.72rem !important;
+        flex: 1 1 auto !important;
+        text-align: center !important;
+    }
+
+    .exam-divider {
+        display: none !important;
+    }
+
+    /* Exam type full-width container */
+    div[style*="flex-basis:100%"] {
+        flex-basis: 100% !important;
+    }
+
+    /* === RADIO BUTTONS (Attendance page) === */
+    td label[style*="margin-right"],
+    td label[style*="margin-inline"] {
+        display: block !important;
+        margin-right: 0 !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* Radio labels: stack vertically */
+    td:has(input[type="radio"]) {
+        white-space: normal !important;
+    }
+
+    /* === TABLE INPUTS === */
+    .grade-input,
+    input.form-control[style*="width:100px"],
+    input.form-control[style*="width: 100px"],
+    td input.form-control,
+    td input[type="number"] {
+        width: 70px !important;
+        min-width: 60px !important;
+        padding: 6px 8px !important;
+        font-size: 0.82rem !important;
+    }
+
+    /* === INFO BANNERS (inline styled divs with background gradients) === */
+    div[style*="background:linear-gradient"][style*="display:flex"],
+    div[style*="background: linear-gradient"][style*="display: flex"],
+    div[style*="background:linear-gradient"][style*="display: flex"],
+    div[style*="background: linear-gradient"][style*="display:flex"],
+    div[style*="background:#fff3cd"],
+    div[style*="background: #fff3cd"] {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        font-size: 0.82rem !important;
+        padding: 12px !important;
+    }
+
+    /* === SUMMARY / STAT BLOCKS (grades summary, report stats) === */
+    div[style*="justify-content:space-around"],
+    div[style*="justify-content: space-around"] {
+        flex-direction: column !important;
+        gap: 12px !important;
+    }
+
+    /* Stats grid inline */
+    div[style*="display: grid"][style*="text-align: center"],
+    div[style*="display:grid"][style*="text-align:center"] {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* === MODALS (inline styled) === */
+    div[style*="position:fixed"][style*="z-index:9999"],
+    div[style*="position: fixed"][style*="z-index: 9999"] {
+        padding: 12px !important;
+        align-items: flex-start !important;
+        padding-top: 60px !important;
+    }
+
+    div[style*="position:fixed"][style*="z-index:9999"] > div,
+    div[style*="position: fixed"][style*="z-index: 9999"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Admin modal */
+    .admin-modal .modal-dialog {
+        width: 95% !important;
+        max-width: 95% !important;
+    }
+
+    .admin-modal .modal-header {
+        padding: 16px !important;
+        font-size: 1rem !important;
+    }
+
+    .admin-modal .modal-body {
+        padding: 16px !important;
+    }
+
+    .admin-modal .modal-footer {
+        padding: 12px 16px !important;
+        flex-wrap: wrap !important;
+    }
+
+    /* === NOTIFICATION DROPDOWN on mobile === */
+    .notification-dropdown {
+        position: fixed !important;
+        top: 55px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-height: 70vh !important;
+        border-radius: 14px !important;
+    }
+
+    html[dir="rtl"] .notification-dropdown {
+        left: 10px !important;
+        right: 10px !important;
+    }
+
+    /* === HEADER RIGHT items: prevent overflow === */
+    .header-right {
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* Hide language text, show abbreviation */
+    .lang-switcher {
+        gap: 1px !important;
+    }
+
+    .lang-link {
+        font-size: 0.7rem !important;
+        padding: 3px 5px !important;
+    }
+
+    .dark-mode-toggle {
+        padding: 3px 8px !important;
+        font-size: 0.85rem !important;
+    }
+
+    /* === BUTTON GROUPS in headers / card actions === */
+    div[style*="display:flex"][style*="gap:8px"].no-print,
+    div[style*="display: flex"][style*="gap: 8px"].no-print,
+    div[style*="display:flex"][style*="gap:10px"],
+    div[style*="display: flex"][style*="gap: 10px"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* === FORM ACTIONS (create/edit pages) === */
+    .form-actions {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .form-actions .btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* === TABS (scrollable on mobile) === */
+    .tabs,
+    .send-type-tabs {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        flex-wrap: nowrap !important;
+        scrollbar-width: none !important;
+    }
+
+    .tabs::-webkit-scrollbar,
+    .send-type-tabs::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Tab items: don't shrink */
+    .tab-link,
+    .send-type-tabs a,
+    .send-type-tabs button {
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* === TABLE-RESPONSIVE improvements === */
+    .table-responsive {
+        border-radius: 8px !important;
+        border: 1px solid var(--border-color, #e2e8f0) !important;
+    }
+
+    /* === PROFILE PAGE: flex button groups === */
+    div[style*="display:flex"][style*="justify-content:flex-end"],
+    div[style*="display: flex"][style*="justify-content: flex-end"] {
+        flex-wrap: wrap !important;
+        justify-content: stretch !important;
+    }
+
+    div[style*="display:flex"][style*="justify-content:flex-end"] .btn,
+    div[style*="display: flex"][style*="justify-content: flex-end"] .btn {
+        flex: 1 1 auto !important;
+    }
+
+    /* === MESSAGES page === */
+    .message-item {
+        padding: 10px 8px !important;
+    }
+
+    .message-avatar {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* === CRUD ACTIONS (action buttons in table cells) === */
+    .crud-actions {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+
+    /* === TIMETABLE: scrollable grid === */
+    .timetable-grid,
+    table.timetable,
+    .timetable-table {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* === ANNOUNCEMENTS === */
+    .announcement-item {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    /* === LIBRARY cards grid === */
+    .book-grid,
+    .library-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* === TRANSPORT route cards === */
+    .route-card,
+    .transport-card {
+        width: 100% !important;
+    }
+
+    /* === HR / SALARY pages: stat cards === */
+    .salary-stats,
+    .hr-stats {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* === CHART containers: let them shrink === */
+    canvas {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Chart wrappers */
+    div[style*="height:300px"],
+    div[style*="height: 300px"],
+    div[style*="height:350px"],
+    div[style*="height: 350px"],
+    div[style*="height:400px"],
+    div[style*="height: 400px"] {
+        height: 220px !important;
+    }
+
+    /* === TWO-FACTOR AUTH pages === */
+    .tfa-step {
+        flex-direction: column !important;
+    }
+
+    .rc-codes-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .rc-actions {
+        flex-direction: column !important;
+    }
+
+    .rc-actions .btn {
+        width: 100% !important;
+    }
+
+    /* === GENERAL: Fix inline min-width on form-group divs === */
+    div[style*="min-width:160px"],
+    div[style*="min-width: 160px"],
+    div[style*="min-width:150px"],
+    div[style*="min-width: 150px"],
+    div[style*="min-width:140px"],
+    div[style*="min-width: 140px"],
+    div[style*="min-width:180px"],
+    div[style*="min-width: 180px"],
+    div[style*="min-width:100px"],
+    div[style*="min-width: 100px"] {
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    /* === Fix flex:1 items inside filter forms to take full width === */
+    div[style*="flex:1"],
+    div[style*="flex: 1"] {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* === DAILY REPORTS: summary stat blocks === */
+    div[style*="display: grid"][style*="repeat(4, 1fr)"],
+    div[style*="display:grid"][style*="repeat(4, 1fr)"] {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* === PREDICTIONS page: stat info cards === */
+    div[style*="display: grid"][style*="1fr 1fr"][style*="font-size"],
+    div[style*="display:grid"][style*="1fr 1fr"][style*="font-size"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* === PERMISSIONS page: side-by-side blocks === */
+    div[style*="display: grid"][style*="1fr 1fr"][style*="gap: 20px"],
+    div[style*="display:grid"][style*="1fr 1fr"][style*="gap:20px"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Permissions: action buttons in td flex */
+    td[style*="display: flex"],
+    td[style*="display:flex"] {
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+
+    /* === HOMEWORK / ANNOUNCEMENTS create: form grids === */
+    div[style*="display: grid"][style*="1fr 1fr 1fr"],
+    div[style*="display:grid"][style*="1fr 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    div[style*="display: grid"][style*="1fr 1fr"][style*="gap: 20px"],
+    div[style*="display:grid"][style*="1fr 1fr"][style*="gap:20px"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    div[style*="display: grid"][style*="1fr 1fr"][style*="gap: 16px"],
+    div[style*="display:grid"][style*="1fr 1fr"][style*="gap:16px"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* === SMART TIMETABLE: action buttons === */
+    div[style*="display: flex"][style*="gap: 4px"],
+    div[style*="display:flex"][style*="gap:4px"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* === AI REPORTS page === */
+    div[style*="display: flex"][style*="margin-bottom: 20px"],
+    div[style*="display:flex"][style*="margin-bottom:20px"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* === Inline text that might overflow with | separator === */
+    div[style*="background:linear-gradient"] span[style*="font-weight:600"],
+    div[style*="background: linear-gradient"] span[style*="font-weight: 600"] {
+        font-size: 0.78rem !important;
+        line-height: 1.6 !important;
+        word-break: break-word !important;
+    }
+
+    /* === PRINT BUTTON ROWS === */
+    div[style*="text-align: right"],
+    div[style*="text-align:right"] {
+        text-align: center !important;
+    }
+
+    /* === PAYROLL / ADVANCE show pages === */
+    div[style*="display:flex"][style*="gap:8px"],
+    div[style*="display: flex"][style*="gap: 8px"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* === FEE INVOICES page tables === */
+    .fee-table,
+    .invoice-table {
+        font-size: 0.78rem !important;
+    }
+
+    /* === CALENDAR page === */
+    .fc {
+        font-size: 0.75rem !important;
+    }
+
+    .fc-toolbar {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    /* === BACKUP page === */
+    .backup-actions {
+        flex-direction: column !important;
+    }
+
+    /* === LOGS page: filter buttons === */
+    div[style*="margin-bottom: 16px"][style*="display: flex"][style*="gap: 12px"],
+    div[style*="margin-bottom:16px"][style*="display:flex"][style*="gap:12px"] {
+        flex-wrap: wrap !important;
+    }
+
+    /* === Student/Parent dashboard: ensure stats wrap === */
+    .dashboard-stats {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    /* === Content body spacing === */
+    .content-body {
+        padding: 12px !important;
+    }
+
+    /* === Footer spacing for bottom nav === */
+    .footer {
+        margin-bottom: 65px !important;
+    }
+
+    /* === ATTENDANCE: Radio group stacks vertically === */
+    .attendance-radio-group {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+    }
+
+    .attendance-radio-label {
+        font-size: 0.82rem !important;
+        padding: 3px 6px !important;
+    }
+
+    /* === FILTER FORM: stack vertically on mobile === */
+    .filter-form-mobile,
+    .filter-form {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .filter-form-mobile .form-group,
+    .filter-form .form-group,
+    .filter-form-mobile > div,
+    .filter-form > div {
+        width: 100% !important;
+    }
+
+    .filter-form-mobile .form-control,
+    .filter-form .form-control {
+        width: 100% !important;
+    }
+
+    .filter-form-mobile .btn,
+    .filter-form .btn {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+}
+
+/* ─── Small Mobile: ≤ 480px ─── */
+@media (max-width: 480px) {
+
+    /* ALL inline grids: 1 column */
+    div[style*="display: grid"],
+    div[style*="display:grid"],
+    form[style*="display: grid"],
+    form[style*="display:grid"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* ALL buttons (non-small) stack full width */
+    .card-body .btn:not(.btn-sm):not(.exam-pill),
+    .form-actions .btn,
+    div[style*="display:flex"] > .btn:not(.btn-sm),
+    div[style*="display: flex"] > .btn:not(.btn-sm) {
+        width: 100% !important;
+        justify-content: center !important;
+    }
+
+    /* Exam pills: tighter */
+    .exam-pill {
+        padding: 4px 8px !important;
+        font-size: 0.68rem !important;
+    }
+
+    /* Stat cards: reduce padding */
+    .stat-card-pro {
+        padding: 12px !important;
+    }
+
+    .stat-icon-pro {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.1rem !important;
+    }
+
+    .stat-info-pro h3 {
+        font-size: 1.1rem !important;
+    }
+
+    .stat-info-pro p {
+        font-size: 0.72rem !important;
+    }
+
+    /* Header: ultra-compact */
+    .top-header {
+        padding: 0 4px !important;
+        height: 44px !important;
+        gap: 2px !important;
+    }
+
+    .header-left h2 {
+        font-size: 0.75rem !important;
+        max-width: 90px !important;
+    }
+
+    .header-left {
+        gap: 4px !important;
+    }
+
+    /* Language switcher: ultra-compact */
+    .lang-link {
+        font-size: 0.6rem !important;
+        padding: 2px 3px !important;
+    }
+
+    /* Sidebar toggle: smaller */
+    .sidebar-toggle {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: 0.8rem !important;
+    }
+
+    /* Notification bell & dark mode: even smaller */
+    .notification-bell {
+        width: 26px !important;
+        height: 26px !important;
+    }
+
+    .dark-mode-toggle {
+        width: 26px !important;
+        height: 26px !important;
+    }
+
+    .notification-bell i,
+    .dark-mode-toggle i {
+        font-size: 0.75rem !important;
+    }
+
+    .header-user-avatar {
+        width: 24px !important;
+        height: 24px !important;
+        font-size: 0.6rem !important;
+    }
+
+
+    /* Table improvements */
+    .table th,
+    .table td {
+        padding: 6px 8px !important;
+        font-size: 0.78rem !important;
+    }
+
+    /* Grade input cells */
+    .grade-input,
+    td input.form-control,
+    td input[type="number"] {
+        width: 60px !important;
+        padding: 4px 6px !important;
+        font-size: 0.78rem !important;
+    }
+
+    /* Cards: tighter padding */
+    .card-body {
+        padding: 10px !important;
+    }
+
+    .card-header {
+        padding: 10px 12px !important;
+        font-size: 0.82rem !important;
+    }
+
+    /* Content body: minimal padding */
+    .content-body {
+        padding: 8px !important;
+    }
+
+    /* Charts: shorter */
+    div[style*="height:300px"],
+    div[style*="height: 300px"],
+    div[style*="height:350px"],
+    div[style*="height: 350px"],
+    div[style*="height:400px"],
+    div[style*="height: 400px"] {
+        height: 180px !important;
+    }
+
+    /* Daily reports: 2-col stats → 1 col */
+    div[style*="display: grid"][style*="repeat(4, 1fr)"],
+    div[style*="display:grid"][style*="repeat(4, 1fr)"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Welcome banner: compact */
+    .welcome-banner-pro {
+        padding: 14px !important;
+    }
+
+    .welcome-text h2 {
+        font-size: 1rem !important;
+    }
+
+    .welcome-text p {
+        font-size: 0.78rem !important;
+    }
+
+    /* Quick links: 3 columns */
+    .quick-links-pro {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    .quick-link-pro {
+        padding: 10px 4px !important;
+    }
+
+    .quick-link-pro .ql-icon {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 0.85rem !important;
+    }
+
+    .quick-link-pro span {
+        font-size: 0.68rem !important;
+    }
+
+    /* Notification dropdown: full width */
+    .notification-dropdown {
+        left: 5px !important;
+        right: 5px !important;
+        top: 50px !important;
+    }
+
+    /* Mobile bottom nav: tighter */
+    .mobile-bottom-nav .nav-item a {
+        font-size: 0.6rem !important;
+        padding: 4px 1px !important;
+    }
+
+    .mobile-bottom-nav .nav-item a i {
+        font-size: 1rem !important;
+    }
+
+    /* Alerts: compact */
+    .alert {
+        padding: 8px 10px !important;
+        font-size: 0.8rem !important;
+        gap: 6px !important;
+    }
+
+    /* Badges: smaller */
+    .badge {
+        padding: 2px 8px !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* Transcript table: tighter */
+    .transcript-table th,
+    .transcript-table td {
+        padding: 5px 3px !important;
+        font-size: 0.72rem !important;
+    }
+
+    .transcript-header-top th {
+        font-size: 0.75rem !important;
+    }
+
+    .transcript-header-sub th {
+        font-size: 0.65rem !important;
+    }
+
+    /* Footer */
+    .footer {
+        font-size: 0.72rem !important;
+        padding: 10px !important;
+    }
+
+    .footer-credit {
+        font-size: 0.68rem !important;
+    }
+}
+
+/* ─── Very Small Screens: ≤ 360px ─── */
+@media (max-width: 360px) {
+
+    .header-left h2 {
+        max-width: 90px !important;
+        font-size: 0.78rem !important;
+    }
+
+    /* Stats grid: 1 column */
+    .stats-grid-pro {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Quick links: 2 columns */
+    .quick-links-pro {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Hide dark mode toggle text on very small */
+    .dark-mode-toggle span {
+        display: none !important;
+    }
+
+    /* Grade input: smallest */
+    .grade-input,
+    td input.form-control,
+    td input[type="number"] {
+        width: 50px !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   PARENT / STUDENT SPECIFIC VIEW FIXES
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── Mobile: ≤ 768px ─── */
+@media (max-width: 768px) {
+
+    /* === PARENT ATTENDANCE CARD: Header stacking === */
+    .crud-card .card-header[style*="background"] {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    /* Student info row in card header */
+    .crud-card .card-header div[style*="display:flex"][style*="align-items:center"] {
+        width: 100% !important;
+    }
+
+    /* Avatar icon smaller on mobile */
+    .crud-card .card-header div[style*="width: 40px"] {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: 1rem !important;
+    }
+
+    .crud-card .card-header h3 {
+        font-size: 0.95rem !important;
+    }
+
+    /* Attendance badges row */
+    .crud-card .card-header div[style*="display: flex"][style*="flex-wrap: wrap"] {
+        width: 100% !important;
+        gap: 6px !important;
+    }
+
+    .crud-card .card-header .badge {
+        font-size: 0.75rem !important;
+        padding: 4px 8px !important;
+    }
+
+    /* === TIMETABLE: Cell sizing === */
+    td[style*="min-width: 120px"],
+    td[style*="min-width:120px"] {
+        min-width: 90px !important;
+        height: auto !important;
+        padding: 6px !important;
+    }
+
+    /* Timetable cell content */
+    td[style*="min-width: 120px"] div,
+    td[style*="min-width:120px"] div {
+        padding: 4px !important;
+        font-size: 0.75rem !important;
+    }
+
+    td[style*="min-width: 120px"] strong,
+    td[style*="min-width:120px"] strong {
+        font-size: 0.78rem !important;
+    }
+
+    td[style*="min-width: 120px"] small,
+    td[style*="min-width:120px"] small {
+        font-size: 0.68rem !important;
+    }
+
+    /* === GRADES TABLE (Parent view – table-archive) === */
+    .table-archive {
+        font-size: 11px !important;
+    }
+
+    .table-archive th,
+    .table-archive td {
+        padding: 5px 3px !important;
+        font-size: 0.7rem !important;
+        white-space: nowrap !important;
+    }
+
+    .table-archive th[style*="font-size:11px"] {
+        font-size: 9px !important;
+        padding: 4px 2px !important;
+    }
+
+    .table-archive th[rowspan="2"] {
+        font-size: 0.72rem !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+
+    .table-archive th[colspan] {
+        font-size: 0.75rem !important;
+    }
+
+    .table-archive td.subject-name {
+        font-size: 0.72rem !important;
+        max-width: 80px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+    }
+
+    .table-archive tfoot td {
+        font-size: 0.72rem !important;
+    }
+
+    .table-archive tfoot td[style*="font-size:14px"] {
+        font-size: 0.8rem !important;
+    }
+
+    /* === Bootstrap-like utility class fixes === */
+    .d-flex {
+        flex-wrap: wrap !important;
+    }
+
+    .d-flex.justify-content-between,
+    .d-flex.justify-between,
+    .card-header.d-flex {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    .d-flex.align-items-center.mr-2,
+    .d-flex.align-center {
+        flex-wrap: wrap !important;
+    }
+
+    /* === PARENT DASHBOARD: du- classes extra mobile fixes === */
+    .du-hero-text h1 {
+        font-size: 1.1rem !important;
+        word-break: break-word !important;
+    }
+
+    .du-hero-meta {
+        flex-direction: column !important;
+        gap: 4px !important;
+    }
+
+    .du-activity-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+    }
+
+    .du-activity-card {
+        padding: 14px !important;
+    }
+
+    .du-activity-body h4 {
+        font-size: 1rem !important;
+    }
+
+    .du-student-row {
+        gap: 8px !important;
+    }
+
+    .du-panel-header {
+        padding: 14px 16px !important;
+    }
+
+    .du-panel-body {
+        padding: 12px 14px !important;
+    }
+
+    /* === PARENT FEES VIEW === */
+    .fee-summary-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* === STUDENT QUIZZES VIEW === */
+    div[style*="display: flex"][style*="flex-wrap: wrap"][style*="margin-bottom: 20px"] {
+        gap: 8px !important;
+    }
+
+    /* === ALL PAGES: Card border-top with gradient === */
+    .card[style*="border-top: 3px"] {
+        border-radius: 12px !important;
+    }
+
+    /* === PROFILE page: reduce padding === */
+    .profile-card .card-body,
+    .profile-section .card-body {
+        padding: 14px !important;
+    }
+
+    /* === ALL PAGES: Ensure scrollable tables are touch-scrollable === */
+    .table-responsive {
+        -webkit-overflow-scrolling: touch !important;
+        overflow-x: auto !important;
+    }
+
+    /* Force tables to scroll instead of breaking layout */
+    .table {
+        white-space: nowrap;
+    }
+
+    /* But allow subject name cells to wrap */
+    .table td.subject-name,
+    .table td:first-child,
+    .transcript-table td.student-name {
+        white-space: normal !important;
+    }
+}
+
+/* ─── Small Mobile Parent: ≤ 480px ─── */
+@media (max-width: 480px) {
+
+    /* Attendance card: tighter */
+    .crud-card .card-header div[style*="width: 40px"] {
+        width: 30px !important;
+        height: 30px !important;
+        font-size: 0.85rem !important;
+        border-radius: 8px !important;
+    }
+
+    .crud-card .card-header h3 {
+        font-size: 0.85rem !important;
+    }
+
+    .crud-card .card-header .badge {
+        font-size: 0.68rem !important;
+        padding: 3px 6px !important;
+    }
+
+    /* Timetable: even smaller cells */
+    td[style*="min-width: 120px"],
+    td[style*="min-width:120px"] {
+        min-width: 75px !important;
+    }
+
+    /* Grades archive table: ultra-compact */
+    .table-archive th,
+    .table-archive td {
+        padding: 3px 2px !important;
+        font-size: 0.65rem !important;
+    }
+
+    .table-archive th[style*="font-size:11px"] {
+        font-size: 8px !important;
+    }
+
+    .table-archive td.subject-name {
+        max-width: 60px !important;
+        font-size: 0.65rem !important;
+    }
+
+    /* Dashboard ultra: activity cards 1-col */
+    .du-activity-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .du-stats-grid {
+        gap: 10px !important;
+    }
+
+    .du-stat {
+        padding: 14px !important;
+    }
+
+    .du-stat-value {
+        font-size: 1.3rem !important;
+    }
+
+    .du-quick-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    .du-hero {
+        padding: 16px !important;
+    }
+
+    .du-hero-text h1 {
+        font-size: 0.95rem !important;
+    }
+}

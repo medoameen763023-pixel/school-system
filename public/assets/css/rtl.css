@@ -1,0 +1,27 @@
+body {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; /* Recommended Arabic font */
+}
+
+.sidebar {
+    right: 0;
+    border-left: 1px solid #eee;
+}
+
+.main-content {
+    margin-right: var(--sidebar-width);
+    margin-left: 0;
+}
+
+.sidebar-menu li a {
+    border-right: 3px solid transparent;
+    border-left: none;
+}
+
+.sidebar-menu li a:hover, .sidebar-menu li a.active {
+    border-right-color: var(--primary-color);
+}
+
+.ml-auto { margin-right: auto !important; margin-left: 0 !important; }
+.mr-auto { margin-left: auto !important; margin-right: 0 !important; }

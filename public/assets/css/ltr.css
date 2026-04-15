@@ -1,0 +1,42 @@
+body {
+    direction: ltr;
+    text-align: left;
+}
+
+.sidebar {
+    left: 0;
+    right: auto;
+    border-right: 1px solid #eee;
+    border-left: none;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    margin-right: 0;
+}
+
+.sidebar-menu li a {
+    border-left: 3px solid transparent;
+    border-right: none;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+    border-left-color: var(--primary-color);
+    border-right-color: transparent;
+}
+
+.table th,
+.table td {
+    text-align: left;
+}
+
+.ml-auto {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+}
+
+.mr-auto {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}

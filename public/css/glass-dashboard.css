@@ -1,0 +1,381 @@
+/*
+    =========================================================
+    GLASS DASHBOARD UI - Unified Modern Identity
+    =========================================================
+*/
+
+:root {
+    /* Base Colors - Inherited from Auth pages */
+    --glass-primary: #2dd4bf;
+    --glass-primary-hover: #14b8a6;
+    --glass-primary-dim: rgba(45, 212, 191, 0.1);
+    --glass-primary-glow: rgba(45, 212, 191, 0.25);
+    
+    /* True Glass Aesthetics */
+    --glass-surface-heavy: rgba(15, 23, 42, 0.65);
+    --glass-surface-medium: rgba(15, 23, 42, 0.45);
+    --glass-surface-light: rgba(15, 23, 42, 0.25);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-light: rgba(255, 255, 255, 0.08);
+    --blur-intensity: blur(28px) saturate(180%);
+    --blur-intensity-light: blur(16px) saturate(150%);
+    
+    /* Text */
+    --glass-text: #ffffff;
+    --glass-text-secondary: rgba(255, 255, 255, 0.85);
+    --glass-text-muted: rgba(255, 255, 255, 0.6);
+
+    /* Nuke All Native Bright Background Variables */
+    --du-surface: transparent !important;
+    --dp-surface: transparent !important;
+    --bs-body-bg: transparent !important;
+    --bs-light: transparent !important;
+    --bs-white: transparent !important;
+    --bs-card-bg: transparent !important;
+    --bs-table-bg: transparent !important;
+    --bs-accordion-bg: transparent !important;
+    --bs-list-group-bg: transparent !important;
+    --surface-color: transparent !important;
+    --background-color: transparent !important;
+}
+
+/* 1. Global Background Override (Crucial!) */
+html, body, body.light-mode {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--glass-text) !important;
+}
+
+.wrapper, .main-content, .content-body, .dashboard-ultra {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Fixed Background Image Container */
+.fixed-dashboard-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -10;
+    pointer-events: none;
+}
+.fixed-dashboard-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) contrast(1.2) saturate(1.2);
+}
+.fixed-dashboard-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 12, 24, 0.6) 0%, rgba(8, 12, 24, 0.9) 100%);
+}
+
+/* 2. Sidebar Glassification */
+.sidebar, .sidebar.light-sidebar {
+    background: var(--glass-surface-heavy) !important;
+    backdrop-filter: var(--blur-intensity);
+    -webkit-backdrop-filter: var(--blur-intensity);
+    border-left: 1px solid var(--glass-border) !important; /* For RTL */
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5) !important;
+}
+[dir="ltr"] .sidebar {
+    border-left: none !important;
+    border-right: 1px solid var(--glass-border) !important;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5) !important;
+}
+
+.sidebar-header {
+    border-bottom: 1px solid var(--glass-border-light) !important;
+    background: transparent !important;
+}
+
+.sidebar-brand-text {
+    color: var(--glass-text) !important;
+}
+
+.sidebar-user {
+    border-bottom: 1px solid var(--glass-border-light) !important;
+    background: transparent !important;
+}
+
+.sidebar-user-name, .sidebar-user-role {
+    color: var(--glass-text) !important;
+}
+
+.sidebar-nav-link {
+    color: var(--glass-text-secondary) !important;
+}
+
+.sidebar-nav-link:hover, .sidebar-nav-link.active {
+    background: var(--glass-surface-medium) !important;
+    color: var(--glass-primary) !important;
+    border-radius: 8px !important;
+}
+
+/* 3. Top Header Glassification */
+.top-header {
+    background: var(--glass-surface-heavy) !important;
+    backdrop-filter: var(--blur-intensity-light);
+    -webkit-backdrop-filter: var(--blur-intensity-light);
+    border-bottom: 1px solid var(--glass-border-light) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2) !important;
+}
+
+.top-header h2, .sidebar-toggle i, .dark-mode-toggle i, .notification-bell i {
+    color: var(--glass-text) !important;
+}
+
+/* Header Buttons (Lang Switcher, Sidebar Toggle, Dark Mode, Notification) */
+.sidebar-toggle, .dark-mode-toggle, .notification-bell, .lang-switcher .lang-link {
+    background: var(--glass-surface-medium) !important;
+    background-color: var(--glass-surface-medium) !important;
+    backdrop-filter: var(--blur-intensity-light) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--glass-text) !important;
+}
+
+.lang-switcher {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.lang-switcher .lang-link.active {
+    background: var(--glass-primary) !important;
+    background-color: var(--glass-primary) !important;
+    border-color: var(--glass-primary) !important;
+    color: #000 !important;
+    font-weight: bold;
+}
+
+.sidebar-toggle:hover, .dark-mode-toggle:hover, .notification-bell:hover, .lang-switcher .lang-link:not(.active):hover {
+    background: var(--glass-surface-light) !important;
+    background-color: var(--glass-surface-light) !important;
+    border-color: var(--glass-primary) !important;
+}
+
+.header-user-name {
+    color: var(--glass-text) !important;
+}
+
+/* 4. Main Content Cards (Standard & Ultra) */
+.card, .statistics-card, .info-box, .filter-section, .filter-card, .crud-card, .panel, .widget, 
+.du-stat, .du-activity-card, .du-panel, .du-quick-item, .du-hero, .du-progress-section,
+.accordion-item, .list-group-item, .tab-content, .nav-tabs {
+    background: var(--glass-surface-medium) !important;
+    backdrop-filter: var(--blur-intensity);
+    -webkit-backdrop-filter: var(--blur-intensity);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3) !important;
+    color: var(--glass-text) !important;
+}
+
+.card-header, .card-footer, .du-panel-header {
+    background: rgba(0, 0, 0, 0.2) !important;
+    border-color: var(--glass-border-light) !important;
+    color: var(--glass-text) !important;
+}
+
+.card-title, .du-panel-title {
+    color: var(--glass-text) !important;
+}
+
+/* Force text colors inside Ultra Cards */
+h1, h2, h3, h4, h5, h6, p, span, div,
+.du-hero-text h1, .du-stat-label, .du-stat-value, 
+.du-activity-title, .du-activity-value, .du-quick-item span,
+.du-student-name, .du-student-class, .du-event-title, .du-hero-date {
+    color: var(--glass-text) !important;
+}
+
+/* Secondary muted text */
+.text-muted, .du-stat-trend, .du-event-date, .du-student-date, .du-empty p { 
+    color: var(--glass-text-muted) !important; 
+}
+
+
+/* 5. Tables & Containers Glassification */
+table.table, .table, table, tbody, tr, td, th, thead, .data-table, 
+.du-progress-item, .bg-white, .bg-light, .dt-buttons, .dataTables_wrapper, .crud-filter {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--glass-text) !important;
+    --bs-table-bg: transparent !important;
+    --bs-table-accent-bg: transparent !important;
+    --bs-table-striped-bg: transparent !important;
+    --bs-table-hover-bg: transparent !important;
+    box-shadow: none !important;
+}
+table.table thead th, .table thead th, table thead th {
+    background: rgba(0, 0, 0, 0.4) !important;
+    color: var(--glass-primary) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    border-top: none !important;
+}
+table.table tbody td, .table tbody td, table tbody td {
+    border-bottom: 1px solid var(--glass-border-light) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--glass-text-secondary) !important;
+    box-shadow: none !important;
+}
+table.table tbody tr, .table tbody tr, table tbody tr, 
+table.table tbody tr:nth-child(even), table.table tbody tr:nth-child(odd),
+.table-striped tbody tr:nth-of-type(odd), .table-striped tbody tr:nth-of-type(even) {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: var(--glass-text-secondary) !important;
+    box-shadow: none !important;
+}
+table.table tbody tr:hover td, .table tbody tr:hover td, table tbody tr:hover td {
+    background: var(--glass-surface-light) !important;
+    background-color: var(--glass-surface-light) !important;
+    color: var(--glass-text) !important;
+    box-shadow: inset 2px 0 0 var(--glass-primary) !important;
+}
+
+/* 6. Forms & Inputs */
+.form-control, .form-select, select, input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="number"], textarea, .crud-filter .form-control, .crud-filter select {
+    background: rgba(0, 0, 0, 0.3) !important;
+    background-color: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--glass-text) !important;
+    border-radius: 8px !important;
+}
+
+.form-control:focus, .form-select:focus, input:focus, select:focus, textarea:focus {
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--glass-primary) !important;
+    box-shadow: 0 0 0 3px var(--glass-primary-glow) !important;
+    color: var(--glass-text) !important;
+}
+
+.form-label, label {
+    color: var(--glass-text-secondary) !important;
+}
+
+/* Option tags inside selects need dark background because OS renders them */
+select option {
+    background: #0f172a !important; 
+    color: #ffffff !important;
+}
+
+/* 7. Buttons Overrides */
+.btn-primary, .btn-submit, .du-btn-primary {
+    background: var(--glass-primary) !important;
+    border: none !important;
+    color: #000 !important; /* Dark text for contrast against teal */
+    font-weight: 700 !important;
+    box-shadow: 0 4px 15px var(--glass-primary-glow) !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover, .btn-submit:hover, .du-btn-primary:hover {
+    background: var(--glass-primary-hover) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px var(--glass-primary-glow) !important;
+}
+
+.du-btn-ghost {
+    background: var(--glass-surface-light) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--glass-text) !important;
+}
+
+.du-btn-ghost:hover {
+    background: var(--glass-surface-medium) !important;
+    border-color: var(--glass-primary) !important;
+    color: var(--glass-primary) !important;
+}
+
+/* 8. Pagination Glassification */
+.pagination .page-item .page-link {
+    background: var(--glass-surface-medium) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--glass-text-secondary) !important;
+}
+.pagination .page-item.active .page-link {
+    background: var(--glass-primary) !important;
+    color: #000 !important;
+    border-color: var(--glass-primary) !important;
+}
+.pagination .page-item:not(.active) .page-link:hover {
+    background: var(--glass-surface-heavy) !important;
+    color: var(--glass-primary) !important;
+}
+
+/* 9. Modals Glassification */
+.modal-content {
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: var(--blur-intensity);
+    -webkit-backdrop-filter: var(--blur-intensity);
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6) !important;
+}
+.modal-header, .modal-footer {
+    border-color: var(--glass-border-light) !important;
+    background: transparent !important;
+}
+.modal-title { color: var(--glass-text) !important; }
+
+/* 10. Dropdowns / Actions Menus */
+.dropdown-menu {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border) !important;
+}
+.dropdown-item { color: var(--glass-text-secondary) !important; }
+.dropdown-item:hover {
+    background: var(--glass-surface-light) !important;
+    color: var(--glass-primary) !important;
+}
+
+/* Miscellaneous fixes */
+.footer {
+    background: var(--glass-surface-heavy) !important;
+    backdrop-filter: var(--blur-intensity-light);
+    border-top: 1px solid var(--glass-border-light) !important;
+    color: var(--glass-text-muted) !important;
+}
+
+/* Fix nested texts becoming fully white if not needed, like badges */
+.badge, .du-badge-warn, .du-badge-info, .du-badge-danger {
+    color: #fff !important;
+}
+
+/* 11. The Inline Styles Killer (Targets Hardcoded Hex Colors in Blade files) */
+[style*="#f8fafc"], [style*="#f1f5f9"], [style*="#f8f9fa"], 
+[style*="#fef3c7"], [style*="#f0fdf4"], [style*="#eef2ff"], [style*="#dcfce7"],
+[style*="#fefce8"], [style*="#fee2e2"], [style*="#e0e7ff"], [style*="#dbeafe"] {
+    background-color: var(--glass-surface-light) !important;
+    background: var(--glass-surface-light) !important;
+    color: var(--glass-text) !important;
+}
+
+/* Override inline text colors */
+div[style*="color"], span[style*="color"], p[style*="color"], h1[style*="color"], h2[style*="color"], h3[style*="color"], h4[style*="color"], h5[style*="color"], h6[style*="color"], a[style*="color"] {
+    color: var(--glass-text) !important;
+}
+
+/* Glassify Badges & Spans with inline backgrounds */
+span[style*="#dcfce7"], span[style*="#fef3c7"], span[style*="#fee2e2"], span[style*="#f1f5f9"], 
+span[style*="#e0e7ff"], span[style*="#dbeafe"] {
+    background-color: rgba(0,0,0,0.4) !important;
+    background: rgba(0,0,0,0.4) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--glass-text) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2) !important;
+}
+
+/* Adjust Semantic Buttons to match Glass Aesthetic */
+.btn-success { background: rgba(34, 197, 94, 0.7) !important; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2) !important; color: white !important; }
+.btn-danger { background: rgba(239, 68, 68, 0.7) !important; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2) !important; color: white !important; }
+.btn-info { background: rgba(59, 130, 246, 0.7) !important; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2) !important; color: white !important; }
+.btn-warning { background: rgba(245, 158, 11, 0.7) !important; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2) !important; color: white !important; }
+

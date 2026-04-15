@@ -1,0 +1,1170 @@
+/* ===================================================================
+   Dashboard Ultra — Premium SaaS Design System
+   Inspired by Linear.app / Stripe / Framer
+   Arabic-first RTL · Glassmorphism · Micro-interactions
+   =================================================================== */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+    --du-font: 'Cairo', 'Inter', -apple-system, sans-serif;
+    --du-primary: #3dd68c;
+    --du-primary-hover: #2bb974;
+    --du-primary-soft: rgba(61, 214, 140, 0.08);
+    --du-primary-glow: rgba(61, 214, 140, 0.18);
+    --du-success: #10b981;
+    --du-warning: #f59e0b;
+    --du-danger: #ef4444;
+    --du-info: #06b6d4;
+    --du-surface: #ffffff;
+    --du-surface-raised: rgba(255, 255, 255, 0.85);
+    --du-bg: #eaecf1;
+    --du-text: #1a1d2e;
+    --du-text-secondary: #5e6278;
+    --du-text-muted: #9ca3b8;
+    --du-border: rgba(226, 232, 240, 0.65);
+    --du-radius: 18px;
+    --du-radius-sm: 12px;
+    --du-radius-xs: 8px;
+    --du-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.03);
+    --du-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 6px 24px rgba(0, 0, 0, 0.045);
+    --du-shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.04), 0 16px 48px rgba(0, 0, 0, 0.06);
+    --du-shadow-glow: 0 0 0 1px var(--du-border), var(--du-shadow);
+    --du-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --du-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Dark Mode Tokens ── */
+body.dark-mode {
+    --du-surface: #1a1d2e;
+    --du-surface-raised: rgba(30, 34, 54, 0.9);
+    --du-bg: #12141f;
+    --du-text: #eef0f6;
+    --du-text-secondary: #9ba1b7;
+    --du-text-muted: #636b83;
+    --du-border: rgba(55, 65, 90, 0.5);
+    --du-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.15);
+    --du-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.15);
+    --du-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.3), 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Dashboard Page ── */
+.dashboard-ultra {
+    font-family: var(--du-font);
+    animation: duFadeIn 0.5s var(--du-ease) both;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+@keyframes duFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================================================
+   1. HERO — Welcome Section with subtle gradient
+   =================================================================== */
+.du-hero {
+    position: relative;
+    padding: 32px 36px;
+    border-radius: var(--du-radius);
+    background: linear-gradient(135deg, rgba(61, 214, 140, 0.06) 0%, rgba(13, 155, 94, 0.04) 50%, rgba(6, 182, 212, 0.03) 100%);
+    border: 1px solid rgba(61, 214, 140, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    overflow: hidden;
+}
+
+.du-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61, 214, 140, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+body.dark-mode .du-hero {
+    background: linear-gradient(135deg, rgba(61, 214, 140, 0.08) 0%, rgba(13, 155, 94, 0.05) 50%, rgba(6, 182, 212, 0.04) 100%);
+    border-color: rgba(61, 214, 140, 0.12);
+}
+
+.du-hero-text h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--du-text);
+    margin: 0 0 8px;
+    line-height: 1.35;
+}
+
+.du-hero-text h1 .du-wave {
+    display: inline-block;
+    animation: duWave 2.5s ease-in-out infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes duWave {
+
+    0%,
+    60%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    10% {
+        transform: rotate(14deg);
+    }
+
+    20% {
+        transform: rotate(-8deg);
+    }
+
+    30% {
+        transform: rotate(14deg);
+    }
+
+    40% {
+        transform: rotate(-4deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
+}
+
+.du-hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.du-hero-date {
+    font-size: 0.84rem;
+    color: var(--du-text-muted);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.du-hero-date i {
+    font-size: 0.8rem;
+    color: var(--du-primary);
+    opacity: 0.6;
+}
+
+.du-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 185, 129, 0.08);
+    color: #10b981;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid rgba(16, 185, 129, 0.12);
+    letter-spacing: 0.3px;
+}
+
+.du-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    animation: duPulse 2s ease-in-out infinite;
+}
+
+@keyframes duPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+}
+
+.du-hero-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.du-btn-primary {
+    padding: 11px 24px;
+    border-radius: var(--du-radius-sm);
+    background: var(--du-primary);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.84rem;
+    font-family: var(--du-font);
+    transition: all 0.3s var(--du-ease);
+    border: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(61, 214, 140, 0.25);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.du-btn-primary:hover {
+    background: var(--du-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(61, 214, 140, 0.35);
+    color: #fff;
+    text-decoration: none;
+}
+
+.du-btn-ghost {
+    padding: 11px 24px;
+    border-radius: var(--du-radius-sm);
+    background: var(--du-surface);
+    color: var(--du-text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.84rem;
+    font-family: var(--du-font);
+    transition: all 0.3s var(--du-ease);
+    border: 1px solid var(--du-border);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.du-btn-ghost:hover {
+    border-color: var(--du-primary);
+    color: var(--du-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px var(--du-primary-soft);
+    text-decoration: none;
+    background: var(--du-surface);
+}
+
+/* ===================================================================
+   2. STAT CARDS — Glassmorphism with progress rings
+   =================================================================== */
+.du-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.du-stat {
+    background: var(--du-surface);
+    border: 1px solid var(--du-border);
+    border-radius: var(--du-radius);
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.35s var(--du-ease);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--du-shadow-sm);
+}
+
+.du-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--du-shadow);
+    border-color: rgba(61, 214, 140, 0.15);
+}
+
+.du-stat::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(61, 214, 140, 0.03), transparent);
+    transition: left 0.7s var(--du-ease);
+}
+
+.du-stat:hover::after {
+    left: 100%;
+}
+
+.du-stat-info {
+    flex: 1;
+}
+
+.du-stat-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--du-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 0 0 8px;
+}
+
+.du-stat-value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--du-text);
+    line-height: 1;
+    margin: 0 0 8px;
+    letter-spacing: -1px;
+}
+
+.du-stat-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.du-stat-trend i {
+    font-size: 0.6rem;
+}
+
+.du-trend-up {
+    color: #059669;
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.du-trend-down {
+    color: #dc2626;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.du-trend-flat {
+    color: var(--du-text-muted);
+    background: rgba(100, 116, 139, 0.06);
+}
+
+body.dark-mode .du-trend-up {
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.12);
+}
+
+.du-stat-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    transition: all 0.3s var(--du-ease);
+}
+
+.du-stat:hover .du-stat-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.du-icon-indigo {
+    background: rgba(61, 214, 140, 0.1);
+    color: #3dd68c;
+}
+
+.du-icon-violet {
+    background: rgba(13, 155, 94, 0.1);
+    color: #0d9b5e;
+}
+
+.du-icon-emerald {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.du-icon-cyan {
+    background: rgba(6, 182, 212, 0.1);
+    color: #06b6d4;
+}
+
+body.dark-mode .du-icon-indigo {
+    background: rgba(61, 214, 140, 0.15);
+}
+
+body.dark-mode .du-icon-violet {
+    background: rgba(13, 155, 94, 0.15);
+}
+
+body.dark-mode .du-icon-emerald {
+    background: rgba(16, 185, 129, 0.15);
+}
+
+body.dark-mode .du-icon-cyan {
+    background: rgba(6, 182, 212, 0.15);
+}
+
+/* ===================================================================
+   3. ACTIVITY CARDS — Smart summary cards
+   =================================================================== */
+.du-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.du-activity-card {
+    background: var(--du-surface);
+    border: 1px solid var(--du-border);
+    border-radius: var(--du-radius);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.35s var(--du-ease);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--du-shadow-sm);
+}
+
+.du-activity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--du-shadow);
+    border-color: transparent;
+    text-decoration: none;
+    color: inherit;
+}
+
+.du-activity-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--du-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+    transition: all 0.3s var(--du-ease);
+}
+
+.du-activity-card:hover .du-activity-icon {
+    transform: scale(1.08);
+}
+
+.du-activity-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.du-activity-title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--du-text-muted);
+    margin: 0 0 4px;
+}
+
+.du-activity-value {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--du-text);
+    margin: 0;
+    line-height: 1.2;
+}
+
+.du-activity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+}
+
+.du-badge-warn {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.du-badge-info {
+    background: rgba(61, 214, 140, 0.08);
+    color: #3dd68c;
+}
+
+.du-badge-danger {
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+}
+
+.du-icon-amber {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.du-icon-blue {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+}
+
+.du-icon-red {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.du-icon-green {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+body.dark-mode .du-icon-amber {
+    background: rgba(245, 158, 11, 0.15);
+}
+
+body.dark-mode .du-icon-blue {
+    background: rgba(59, 130, 246, 0.15);
+}
+
+body.dark-mode .du-icon-red {
+    background: rgba(239, 68, 68, 0.15);
+}
+
+body.dark-mode .du-icon-green {
+    background: rgba(16, 185, 129, 0.15);
+}
+
+/* ===================================================================
+   4. SVG PROGRESS RING
+   =================================================================== */
+.du-progress-ring-wrap {
+    position: relative;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.du-progress-ring-wrap svg {
+    transform: rotate(-90deg);
+}
+
+.du-progress-ring-bg {
+    fill: none;
+    stroke: var(--du-border);
+    stroke-width: 4;
+}
+
+.du-progress-ring-fill {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.2s var(--du-ease);
+}
+
+.du-progress-ring-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--du-text);
+}
+
+/* ===================================================================
+   5. TWO-COLUMN LAYOUT — Enrollments + Events
+   =================================================================== */
+.du-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.du-panel {
+    background: var(--du-surface);
+    border: 1px solid var(--du-border);
+    border-radius: var(--du-radius);
+    box-shadow: var(--du-shadow-sm);
+    overflow: hidden;
+}
+
+.du-panel-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--du-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.du-panel-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--du-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.du-panel-title i {
+    color: var(--du-primary);
+    font-size: 0.88rem;
+}
+
+.du-panel-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--du-primary-soft);
+    color: var(--du-primary);
+}
+
+.du-panel-body {
+    padding: 8px 0;
+}
+
+/* Student Row */
+.du-student-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 24px;
+    transition: background 0.2s var(--du-ease);
+}
+
+.du-student-row:hover {
+    background: rgba(61, 214, 140, 0.03);
+}
+
+.du-student-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--du-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.du-avatar-1 {
+    background: linear-gradient(135deg, #3dd68c, #6ee7a8);
+}
+
+.du-avatar-2 {
+    background: linear-gradient(135deg, #0d9b5e, #34d399);
+}
+
+.du-avatar-3 {
+    background: linear-gradient(135deg, #06b6d4, #22d3ee);
+}
+
+.du-avatar-4 {
+    background: linear-gradient(135deg, #10b981, #34d399);
+}
+
+.du-avatar-5 {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+.du-student-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.du-student-name {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--du-text);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.du-student-class {
+    font-size: 0.75rem;
+    color: var(--du-text-muted);
+    margin: 2px 0 0;
+}
+
+.du-student-date {
+    font-size: 0.72rem;
+    color: var(--du-text-muted);
+    white-space: nowrap;
+}
+
+/* Event Timeline */
+.du-event-row {
+    display: flex;
+    gap: 14px;
+    padding: 14px 24px;
+    transition: background 0.2s var(--du-ease);
+    position: relative;
+}
+
+.du-event-row:hover {
+    background: rgba(61, 214, 140, 0.03);
+}
+
+.du-event-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--du-primary);
+    flex-shrink: 0;
+    margin-top: 5px;
+    box-shadow: 0 0 0 3px var(--du-primary-soft);
+}
+
+.du-event-row:nth-child(2) .du-event-dot {
+    background: #0d9b5e;
+    box-shadow: 0 0 0 3px rgba(13, 155, 94, 0.1);
+}
+
+.du-event-row:nth-child(3) .du-event-dot {
+    background: #06b6d4;
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}
+
+.du-event-row:nth-child(4) .du-event-dot {
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+.du-event-row:nth-child(5) .du-event-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.du-event-info {
+    flex: 1;
+}
+
+.du-event-title {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--du-text);
+    margin: 0 0 3px;
+}
+
+.du-event-date {
+    font-size: 0.74rem;
+    color: var(--du-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.du-event-date i {
+    font-size: 0.68rem;
+}
+
+/* Empty State */
+.du-empty {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--du-text-muted);
+}
+
+.du-empty i {
+    font-size: 2rem;
+    opacity: 0.3;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.du-empty p {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* ===================================================================
+   6. PROGRESS BARS — Top Classes
+   =================================================================== */
+.du-progress-section {
+    background: var(--du-surface);
+    border: 1px solid var(--du-border);
+    border-radius: var(--du-radius);
+    box-shadow: var(--du-shadow-sm);
+    padding: 24px;
+}
+
+.du-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.du-progress-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--du-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.du-progress-title i {
+    color: var(--du-primary);
+    font-size: 0.88rem;
+}
+
+.du-progress-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.du-progress-item:last-child {
+    margin-bottom: 0;
+}
+
+.du-progress-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--du-text);
+    min-width: 100px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.du-progress-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 100px;
+    background: rgba(61, 214, 140, 0.06);
+    overflow: hidden;
+    position: relative;
+}
+
+body.dark-mode .du-progress-track {
+    background: rgba(61, 214, 140, 0.1);
+}
+
+.du-progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1.2s var(--du-ease);
+    position: relative;
+}
+
+.du-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+    border-radius: 0 100px 100px 0;
+}
+
+.du-pf-1 {
+    background: linear-gradient(90deg, #3dd68c, #6ee7a8);
+}
+
+.du-pf-2 {
+    background: linear-gradient(90deg, #0d9b5e, #34d399);
+}
+
+.du-pf-3 {
+    background: linear-gradient(90deg, #06b6d4, #22d3ee);
+}
+
+.du-pf-4 {
+    background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.du-pf-5 {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.du-pf-6 {
+    background: linear-gradient(90deg, #ec4899, #f472b6);
+}
+
+.du-progress-pct {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--du-text);
+    min-width: 36px;
+    text-align: end;
+}
+
+/* ===================================================================
+   7. QUICK LINKS — Premium Pastel Grid
+   =================================================================== */
+.du-quick-section {
+    margin-top: 4px;
+}
+
+.du-section-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--du-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.du-section-title i {
+    color: var(--du-primary);
+    font-size: 0.9rem;
+}
+
+.du-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 14px;
+}
+
+.du-quick-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 22px 12px;
+    border-radius: var(--du-radius);
+    background: var(--du-surface);
+    border: 1px solid var(--du-border);
+    text-decoration: none;
+    transition: all 0.3s var(--du-ease);
+    box-shadow: var(--du-shadow-sm);
+}
+
+.du-quick-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--du-shadow);
+    border-color: transparent;
+    text-decoration: none;
+}
+
+.du-quick-item span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--du-text-secondary);
+    text-align: center;
+}
+
+.du-quick-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--du-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    transition: all 0.3s var(--du-ease);
+}
+
+.du-quick-item:hover .du-quick-icon {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+.du-qi-indigo {
+    background: rgba(61, 214, 140, 0.1);
+    color: #2bb974;
+}
+
+.du-qi-amber {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.du-qi-cyan {
+    background: rgba(6, 182, 212, 0.1);
+    color: #0891b2;
+}
+
+.du-qi-violet {
+    background: rgba(13, 155, 94, 0.1);
+    color: #7c3aed;
+}
+
+.du-qi-emerald {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.du-qi-rose {
+    background: rgba(244, 63, 94, 0.1);
+    color: #e11d48;
+}
+
+.du-qi-blue {
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+}
+
+.du-qi-teal {
+    background: rgba(20, 184, 166, 0.1);
+    color: #0d9488;
+}
+
+body.dark-mode .du-qi-indigo {
+    background: rgba(61, 214, 140, 0.15);
+    color: #6ee7a8;
+}
+
+body.dark-mode .du-qi-amber {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+}
+
+body.dark-mode .du-qi-cyan {
+    background: rgba(6, 182, 212, 0.15);
+    color: #22d3ee;
+}
+
+body.dark-mode .du-qi-violet {
+    background: rgba(13, 155, 94, 0.15);
+    color: #c4b5fd;
+}
+
+body.dark-mode .du-qi-emerald {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+body.dark-mode .du-qi-rose {
+    background: rgba(244, 63, 94, 0.15);
+    color: #fb7185;
+}
+
+body.dark-mode .du-qi-blue {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+body.dark-mode .du-qi-teal {
+    background: rgba(20, 184, 166, 0.15);
+    color: #2dd4bf;
+}
+
+/* ===================================================================
+   8. RESPONSIVE
+   =================================================================== */
+@media (max-width: 1024px) {
+    .du-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .du-activity-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .du-hero {
+        padding: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .du-hero-text h1 {
+        font-size: 1.3rem;
+    }
+
+    .du-hero-actions {
+        width: 100%;
+    }
+
+    .du-btn-primary,
+    .du-btn-ghost {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .du-stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+
+    .du-stat {
+        padding: 18px;
+    }
+
+    .du-stat-value {
+        font-size: 1.7rem;
+    }
+
+    .du-activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .du-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .du-quick-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .du-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .du-stat-value {
+        font-size: 1.5rem;
+    }
+
+    .du-stat-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .du-quick-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .du-hero-actions {
+        flex-direction: column;
+    }
+}
+
+/* ===================================================================
+   9. PRINT
+   =================================================================== */
+@media print {
+
+    .du-hero-actions,
+    .du-quick-section {
+        display: none !important;
+    }
+
+    .du-stat,
+    .du-panel,
+    .du-progress-section {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}

@@ -1,0 +1,56 @@
+/* Auth pages: login, register, forgot password - match main app style */
+.auth-card .block { display: block; margin-bottom: 1rem; }
+.auth-card label { display: block; font-size: 0.9rem; font-weight: 600; color: #334155; margin-bottom: 0.35rem; }
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.auth-card input:focus {
+    outline: none;
+    border-color: #3dd68c;
+    box-shadow: 0 0 0 3px rgba(61, 214, 140, 0.15);
+}
+.auth-card .border-gray-300 { border-color: #e2e8f0; }
+.auth-card .rounded-md { border-radius: 10px; }
+.auth-card .shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+.auth-card button[type="submit"],
+.auth-card .inline-flex.px-4.py-2 {
+    width: 100%;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #3dd68c, #0d9b5e);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.auth-card button[type="submit"]:hover,
+.auth-card .inline-flex.px-4.py-2:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(61, 214, 140, 0.4);
+}
+.auth-card .text-red-600 { color: #dc2626; font-size: 0.85rem; margin-top: 0.25rem; }
+.auth-card .text-gray-600 { color: #64748b; font-size: 0.9rem; }
+.auth-card .underline { text-decoration: none; color: #3dd68c; font-weight: 500; }
+.auth-card .underline:hover { text-decoration: underline; }
+.auth-card .flex { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.auth-card .justify-end { justify-content: flex-end; }
+.auth-card .justify-between { justify-content: space-between; }
+.auth-card .mt-4 { margin-top: 1rem; }
+.auth-card .mt-2 { margin-top: 0.5rem; }
+.auth-card .mb-4 { margin-bottom: 1rem; }
+.auth-card .ms-3, .auth-card .ms-4 { margin-inline-start: 0.75rem; }
+.auth-card input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: #3dd68c; }
+@media (max-width: 480px) {
+    .auth-card .sm\:max-w-md { max-width: 100%; }
+    .auth-card-body { padding: 20px; }
+}

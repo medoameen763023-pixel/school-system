@@ -1,0 +1,221 @@
+/* ===== Admin CRUD Pages – Unified Design ===== */
+
+/* Page wrapper */
+.admin-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    animation: pageFadeIn 0.4s ease;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page header: title + primary action */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--dark-color, #1e293b);
+}
+
+body.dark-mode .page-header h1 {
+    color: #e2e8f0;
+}
+
+/* Card header with action button aligned */
+.crud-card .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Table improvements */
+.crud-card .table-responsive {
+    margin: 0 -2px;
+}
+
+.crud-card table {
+    margin-bottom: 0;
+}
+
+.crud-card thead th {
+    white-space: nowrap;
+}
+
+/* Action buttons group */
+.crud-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.crud-actions .btn {
+    min-width: 34px;
+    justify-content: center;
+    padding: 6px 10px;
+}
+
+.crud-actions form {
+    display: inline;
+}
+
+/* Filter bar */
+.crud-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 12px;
+    border: 1px solid var(--border-color, #e2e8f0);
+}
+
+body.dark-mode .crud-filter {
+    background: rgba(30, 41, 59, 0.4);
+    border-color: #334155;
+}
+
+.crud-filter .form-control {
+    min-width: 180px;
+}
+
+/* Form layout for create/edit */
+.crud-form {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.crud-form .card {
+    margin-bottom: 20px;
+}
+
+.crud-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.crud-form .form-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.crud-form .form-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 640px) {
+    .crud-form .form-grid-2,
+    .crud-form .form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Form actions (back + submit) */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.form-actions .btn {
+    min-width: 120px;
+    justify-content: center;
+}
+
+/* Modal styling */
+.admin-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.admin-modal.show {
+    display: flex;
+}
+
+.admin-modal .modal-dialog {
+    background: var(--card-bg, #fff);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+body.dark-mode .admin-modal .modal-dialog {
+    background: #1e293b;
+}
+
+.admin-modal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color, #e2e8f0);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.admin-modal .modal-body {
+    padding: 24px;
+}
+
+.admin-modal .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color, #e2e8f0);
+}
+
+.admin-modal .form-group {
+    margin-bottom: 18px;
+}
+
+.admin-modal .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* Empty state */
+.crud-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: #94a3b8;
+}
+
+.crud-empty i {
+    font-size: 3rem;
+    opacity: 0.4;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* Pagination spacing */
+.pagination-wrap {
+    margin-top: 20px;
+    padding-top: 16px;
+}
